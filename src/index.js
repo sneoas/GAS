@@ -33,6 +33,9 @@ const WALLPAPERS = [
   { file: 'wallpaper-09.webp', theme: '迪拜金市 · 午后' },
   { file: 'wallpaper-10.webp', theme: '金阁晨光 · 京都' },
   { file: 'wallpaper-11.webp', theme: '威尼斯金色黄昏 · 运河' },
+  { file: 'wallpaper-12.webp', theme: '维港金波 · 夜色' },
+  { file: 'wallpaper-13.webp', theme: '极光银夜 · 北极' },
+  { file: 'wallpaper-14.webp', theme: '巴黎铁塔 · 金色黄昏' },
 ];
 function wallpaperForBeijing(bj) {
   const start = Date.UTC(bj.getUTCFullYear(), 0, 1);
@@ -152,13 +155,22 @@ async function fetchShuibei() {
     const text = await r.text();
     const json = text.replace(/^\s*const\s+shuipei\s*=\s*/, '').replace(/;\s*$/, '');
     const d = JSON.parse(json);
+    // 注意：源头部分品种的价格是字符串（如钯金 XDL_Pd 的 askPrice "191.0"，
+    // 铑金 askPrice "null"），不是数字。只认 typeof === 'number' 会把钯金
+    // 永远判成空——2026-11-27 两笔、11-28 早盘三笔钯金空白就是这么来的，
+    // 不是源头没给数。字符串能转成有限数字就收，不能转（如 "null"）才算空。
+    const toNum = (x) => {
+      if (typeof x === 'number') return Number.isFinite(x) ? x : null;
+      if (typeof x === 'string') {
+        const n = parseFloat(x);
+        return Number.isFinite(n) ? n : null;
+      }
+      return null;
+    };
     const pick = (code) => {
       const v = d[code];
       if (!v) return null;
-      return {
-        ask: typeof v.askPrice === 'number' ? v.askPrice : null,
-        bid: typeof v.bidPrice === 'number' ? v.bidPrice : null,
-      };
+      return { ask: toNum(v.askPrice), bid: toNum(v.bidPrice) };
     };
     const au = pick('XDL_Au');
     const au1 = pick('XDL_Au_1');
