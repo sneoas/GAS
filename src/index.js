@@ -37,6 +37,7 @@ const WALLPAPERS = [
   { file: 'wallpaper-13.webp', theme: '极光银夜 · 北极' },
   { file: 'wallpaper-14.webp', theme: '巴黎铁塔 · 金色黄昏' },
   { file: 'wallpaper-15.webp', theme: '圣托里尼金色黄昏 · 爱琴海' },
+  { file: 'wallpaper-16.webp', theme: '西湖金色黄昏 · 断桥' },
 ];
 function wallpaperForBeijing(bj) {
   const start = Date.UTC(bj.getUTCFullYear(), 0, 1);
