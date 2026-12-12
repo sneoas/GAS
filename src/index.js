@@ -46,6 +46,8 @@ const WALLPAPERS = [
   { file: 'wallpaper-22.webp', theme: '金字塔金辉 · 开罗' },
   { file: 'wallpaper-23.webp', theme: '富士金辉 · 日出' },
   { file: 'wallpaper-24.webp', theme: '卡帕多奇亚金辉 · 热气球' },
+  { file: 'wallpaper-25.webp', theme: '马丘比丘金辉 · 日出' },
+  { file: 'wallpaper-26.webp', theme: '里约金辉 · 黄昏' },
 ];
 function wallpaperForBeijing(bj) {
   const start = Date.UTC(bj.getUTCFullYear(), 0, 1);
