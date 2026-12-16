@@ -50,6 +50,8 @@ const WALLPAPERS = [
   { file: 'wallpaper-26.webp', theme: '里约金辉 · 黄昏' },
   { file: 'wallpaper-27.webp', theme: '伊斯坦布尔金辉 · 金角湾' },
   { file: 'wallpaper-28.webp', theme: '金门大桥金辉 · 旧金山' },
+  { file: 'wallpaper-29.webp', theme: '吴哥金辉 · 日出' },
+  { file: 'wallpaper-30.webp', theme: '布拉格金辉 · 查理大桥' },
 ];
 function wallpaperForBeijing(bj) {
   const start = Date.UTC(bj.getUTCFullYear(), 0, 1);
